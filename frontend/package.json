@@ -11,7 +11,7 @@
     "class-variance-authority": "latest",
     "clsx": "latest",
     "lucide-react": "latest",
-    "next": "latest",
+    "next": "16.5.2",
     "next-themes": "latest",
     "react": "latest",
     "react-dom": "latest",
