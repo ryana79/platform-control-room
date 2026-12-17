@@ -1,5 +1,9 @@
 name: policy-check
 on: [push, pull_request]
+permissions:
+  contents: read
+
+
 jobs:
   conftest:
     runs-on: ubuntu-latest
