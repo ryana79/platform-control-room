@@ -1,0 +1,22 @@
+name: Recovery benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths: ['operator/**', '.github/workflows/recovery.yml']
+permissions:
+  contents: read
+jobs:
+  kind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: operator
+    steps:
+      - uses: actions/checkout@v4
+      - run: go test main.go main_test.go && go build -o controller main.go
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: recovery-lab
+      - run: bash benchmark.sh | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
