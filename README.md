@@ -182,3 +182,27 @@ Cost estimates are calculated from real workload configuration: replicas, enviro
 - Owner, environment, and cost-center labels are mandatory
 - Sensitive data classifications recommend Key Vault
 
+
+### Replica recovery lab
+
+The [Go operator](operator/) polls one namespace every two seconds and restores a
+Deployment's minimum replica count via kubectl. Opt in with the annotation
+`platformcontrolroom.com/min-replicas: "1"` through `"5"`. It ignores deleting
+objects, never scales down and retries version conflicts after rereading state.
+Use only on dedicated lab resources without autoscalers. It runs outside the hosted
+demo. Set WATCH_NAMESPACE and use a kubectl identity limited to list/get/patch on
+Deployments there. Remove the annotation before intentionally scaling to zero.
+
+Run the Recovery benchmark workflow on GitHub or create an isolated kind cluster
+named recovery-lab with its own kubeconfig. In operator, run
+`go test main.go main_test.go && go build -o controller main.go && bash benchmark.sh`.
+Delete the disposable cluster afterward.
+
+| Environment | Create to rollout | Five scale-to-zero requests through restored rollout (ms) | Median |
+|---|---:|---|---:|
+| [GitHub Actions](https://github.com/ryana79/platform-control-room/actions/runs/50542057817) | 2.963 s | 1954, 3014, 1990, 2032, 1977 | 1.990 s |
+| Local Docker, kind v0.30.0 | 6.992 s | 5835, 7411, 3850, 3005, 4714 | 4.714 s |
+
+The clock includes CLI overhead. The sample is one nginx replica, excluding
+cluster creation. These timings measure Kubernetes rollout status, not user-visible
+downtime or application-level readiness. Neither test provisioned a cloud cluster.

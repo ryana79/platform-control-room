@@ -7,7 +7,7 @@ kubectl create namespace "$WATCH_NAMESPACE"
 ./controller &
 pid=$!
 trap 'kill "$pid"; kubectl delete namespace "$WATCH_NAMESPACE" --wait=false' EXIT
-ms() { date +%s%3N; }
+ms() { python3 -c 'import time; print(time.monotonic_ns() // 1000000)'; }
 start=$(ms)
 k create deployment sample --image=nginx:1.27-alpine
 k rollout status deployment/sample --timeout=120s
