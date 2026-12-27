@@ -5,13 +5,27 @@
 [![Policy Check](https://github.com/ryana79/platform-control-room/actions/workflows/policy-check.yml/badge.svg)](https://github.com/ryana79/platform-control-room/actions/workflows/policy-check.yml)
 [![Live Demo](https://img.shields.io/badge/live%20demo-platformcontrolroom.com-0ea5e9)](https://platformcontrolroom.com)
 
-Platform Control Room is a Mission Control-style self-service platform engineering portal for onboarding workloads into an Azure-ready cloud platform. It implements practical platform engineering workflows end to end: workload intake, policy validation, GitOps delivery, drift visibility, and cost governance.
+[Open the dashboard](https://platformcontrolroom.com/) · [Inspect the recovery lab](#replica-recovery-lab) · [Read the controller](operator/main.go)
+
+Start with **Create Workload**, review the generated deployment files, then open **Policy Center** to see which checks block a release. The portal brings workload intake, policy validation, GitOps delivery, drift visibility and cost governance together.
+
+**Measured recovery.** In a separate kind cluster, the Go controller restored a scaled-down workload in a median of **1.99 seconds** across [five runs](https://github.com/ryana79/platform-control-room/actions/runs/50542057817). The hosted dashboard does not run this experiment.
+
+```mermaid
+flowchart LR
+  A[Scale request] --> B[Deployment below minimum]
+  B --> C[Go controller polls namespace]
+  C --> D{Opted in?}
+  D -->|Yes| E[Restore minimum replicas]
+  D -->|No| F[Leave unchanged]
+  E --> G[Measure rollout completion]
+```
 
 The default demo is free: no Azure subscription, no Azure credentials, and no paid resources are required.
 
-Live demo:
+### Troubleshooting the demo
 
-- Primary domain: `https://platformcontrolroom.com`
+If the primary site is unavailable, check the frontend and API separately.
 - Vercel fallback: `https://frontend-mu-red-aue4awuyha.vercel.app`
 - API health: `https://backend-five-roan-90.vercel.app/health`
 
