@@ -9,7 +9,7 @@ jobs:
   report:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: mkdir -p reports && date > reports/weekly-cost-report.md
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:

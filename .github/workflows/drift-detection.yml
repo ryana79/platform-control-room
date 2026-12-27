@@ -9,7 +9,7 @@ jobs:
     permissions:
       issues: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo 'Safe scheduled drift check placeholder for local-first demo.'
       - run: |
           if [ -f reports/drift-detected.json ]; then
